@@ -3,40 +3,249 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reine | Ingénieure en physique appliquée</title>
+  <title>Reine [Nom] | Ingénieure en physique appliquée, matière condensée</title>
+  <meta name="description" content="Portfolio de Reine, ingénieure en physique appliquée, spécialité matière condensée : projets, expériences, formation et compétences.">
+  <script>
+    try {
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>Reine</h1>
-    <p class="sous-titre">Ingénieure en physique appliquée, matière condensée</p>
-    <p><a href="cv.pdf">Télécharger mon CV</a></p>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#accueil">Reine [Nom]</a>
+      <nav aria-label="Navigation principale">
+        <a href="#apropos">À propos</a>
+        <a href="#experience">Expérience</a>
+        <a href="#formation">Formation</a>
+        <a href="#projets">Projets</a>
+        <a href="#competences">Compétences</a>
+        <a href="#publications">Publications</a>
+        <a href="#langues">Langues</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button id="theme" class="ghost" type="button" aria-label="Changer de thème">Thème</button>
+    </div>
   </header>
 
-  <section>
-    <h2>À propos</h2>
-    <p>Écris ici 2 ou 3 phrases : ta formation, tes centres d'intérêt (physique du solide, semi-conducteurs, matériaux...) et ce que tu recherches.</p>
-  </section>
-
-  <section>
-    <h2>Projets</h2>
-    <div class="projet">
-      <h3>Modèle de Sommerfeld</h3>
-      <p>Gaz d'électrons libres quantique : énergie de Fermi et chaleur spécifique électronique.</p>
-      <p class="tags">Python · Physique statistique · Matière condensée</p>
+  <section id="accueil" class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-txt">
+        <h1>Reine [Nom]</h1>
+        <p class="role">Ingénieure en physique appliquée, spécialité matière condensée</p>
+        <p class="pitch">[Une phrase qui dit ce que tu fais et ce que tu apportes. Exemple : je modélise et caractérise des matériaux pour relier leur structure à leurs propriétés électroniques et thermiques.]</p>
+        <p class="status"><strong>Disponible pour :</strong> [stage / CDI / thèse / alternance], à partir de [date], en [ville / pays / télétravail].</p>
+        <div class="actions">
+          <a class="btn" href="cv.pdf">Télécharger le CV</a>
+          <a class="btn alt" href="#contact">Me contacter</a>
+        </div>
+      </div>
+      <canvas id="lattice" aria-hidden="true"></canvas>
     </div>
-    <!-- Pour ajouter un projet, copie le bloc "projet" ci-dessus et colle-le ici -->
   </section>
 
-  <section>
-    <h2>Compétences</h2>
-    <p>Python · LaTeX · Physique du solide · Physique statistique</p>
-  </section>
+  <main class="wrap">
 
-  <section>
-    <h2>Contact</h2>
-    <p>Email : ton.email@exemple.com</p>
-    <p><a href="https://github.com/reinelaetitia">GitHub</a></p>
-  </section>
+    <section id="apropos" class="block">
+      <h2>À propos</h2>
+      <div class="body">
+        <p>[Présente-toi en 4 à 6 lignes : ton parcours, ta spécialité en matière condensée, les sujets qui te passionnent (semi-conducteurs, matériaux 2D, supraconducteurs, magnétisme, couches minces...).]</p>
+        <p>[Ajoute ce que tu cherches et le type d’environnement dans lequel tu travailles le mieux : laboratoire, R&amp;D industrielle, salle blanche, simulation.]</p>
+        <dl class="facts">
+          <div><dt>Localisation</dt><dd>[Ville, pays]</dd></div>
+          <div><dt>Mobilité</dt><dd>[Oui / Non, zones]</dd></div>
+          <div><dt>Permis de travail</dt><dd>[Précise si utile]</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="experience" class="block">
+      <h2>Expérience</h2>
+      <div class="body">
+        <article class="item">
+          <p class="when">[Mois AAAA] à [Mois AAAA]</p>
+          <div>
+            <h3>[Intitulé du poste ou du stage]</h3>
+            <p class="where">[Entreprise ou laboratoire], [ville]</p>
+            <ul>
+              <li>[Mission principale et son contexte.]</li>
+              <li>[Résultat chiffré : « réduction de 20 % du temps de mesure », « simulation de 10⁶ atomes »...]</li>
+              <li>[Outils et méthodes : Python, DFT, XRD, AFM, salle blanche...]</li>
+            </ul>
+          </div>
+        </article>
+        <article class="item">
+          <p class="when">[Mois AAAA] à [Mois AAAA]</p>
+          <div>
+            <h3>[Intitulé du poste ou du stage]</h3>
+            <p class="where">[Entreprise ou laboratoire], [ville]</p>
+            <ul>
+              <li>[Mission et résultat.]</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="formation" class="block">
+      <h2>Formation</h2>
+      <div class="body">
+        <article class="item">
+          <p class="when">[AAAA] à [AAAA]</p>
+          <div>
+            <h3>[Diplôme d’ingénieur en physique appliquée]</h3>
+            <p class="where">[École ou université], [ville]</p>
+            <p>Spécialité : matière condensée. Mention ou classement : [à préciser].</p>
+            <p>Enseignements clés : [physique du solide, physique statistique, mécanique quantique, science des matériaux, physique des semi-conducteurs].</p>
+          </div>
+        </article>
+        <article class="item">
+          <p class="when">[AAAA] à [AAAA]</p>
+          <div>
+            <h3>[Classes préparatoires, licence ou autre]</h3>
+            <p class="where">[Établissement], [ville]</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projets" class="block">
+      <h2>Projets</h2>
+      <div class="body">
+        <div class="filters" role="group" aria-label="Filtrer les projets">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">Tous</button>
+          <button class="chip" type="button" data-filter="simulation" aria-pressed="false">Simulation</button>
+          <button class="chip" type="button" data-filter="experimental" aria-pressed="false">Expérimental</button>
+          <button class="chip" type="button" data-filter="theorie" aria-pressed="false">Théorie</button>
+        </div>
+
+        <!-- Pour ajouter un projet : copie un bloc <article class="proj"> et change data-cat, le titre, le texte et les liens. -->
+        <article class="proj" data-cat="simulation">
+          <div class="proj-head">
+            <h3>[Titre du projet 1]</h3>
+            <p class="year">[AAAA]</p>
+          </div>
+          <p>[Problème posé, méthode utilisée et résultat principal, en 2 ou 3 phrases.]</p>
+          <p class="tags">Python, [outil], [méthode]</p>
+          <p class="links"><a href="https://github.com/reinelaetitia">Code</a></p>
+        </article>
+
+        <article class="proj" data-cat="experimental">
+          <div class="proj-head">
+            <h3>[Titre du projet 2]</h3>
+            <p class="year">[AAAA]</p>
+          </div>
+          <p>[Description courte.]</p>
+          <p class="tags">[Technique de mesure], [matériau]</p>
+        </article>
+
+        <article class="proj" data-cat="theorie">
+          <div class="proj-head">
+            <h3>[Titre du projet 3]</h3>
+            <p class="year">[AAAA]</p>
+          </div>
+          <p>[Description courte.]</p>
+          <p class="tags">[Modèle], [outil]</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="competences" class="block">
+      <h2>Compétences</h2>
+      <div class="body skills">
+        <div>
+          <h3>Physique</h3>
+          <p>Physique du solide, physique statistique, mécanique quantique, structure de bandes, [autres].</p>
+        </div>
+        <div>
+          <h3>Caractérisation et expérimentation</h3>
+          <p>[Diffraction X, microscopie (AFM, MEB, MET), spectroscopie, mesures électriques, cryogénie, vide, salle blanche].</p>
+        </div>
+        <div>
+          <h3>Simulation et calcul</h3>
+          <p>[DFT (Quantum ESPRESSO, VASP), dynamique moléculaire, Monte-Carlo, COMSOL].</p>
+        </div>
+        <div>
+          <h3>Programmation et outils</h3>
+          <p>Python (NumPy, SciPy, Matplotlib), [MATLAB], LaTeX, Git et GitHub, [Linux].</p>
+        </div>
+        <div>
+          <h3>Compétences transversales</h3>
+          <p>[Gestion de projet, travail en équipe, rédaction scientifique, présentation orale, encadrement].</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications" class="block">
+      <h2>Publications et communications</h2>
+      <div class="body">
+        <article class="item">
+          <p class="when">[AAAA]</p>
+          <div>
+            <h3>[Titre de l’article, du poster ou de la présentation]</h3>
+            <p class="where">[Type : article, poster, conférence, rapport de stage], [revue ou événement]</p>
+          </div>
+        </article>
+        <p class="hint">Si tu n’as encore rien à mettre ici, garde tes rapports de stage et de projet : ils comptent.</p>
+      </div>
+    </section>
+
+    <section id="langues" class="block">
+      <h2>Langues, certifications et engagements</h2>
+      <div class="body two">
+        <div>
+          <h3>Langues</h3>
+          <ul class="plain">
+            <li>Français : [niveau]</li>
+            <li>Anglais : [niveau, score TOEIC ou IELTS si tu en as un]</li>
+            <li>[Autre langue] : [niveau]</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Certifications et formations</h3>
+          <ul class="plain">
+            <li>[Habilitation, formation sécurité laser ou salle blanche, certificat en ligne]</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Engagements et activités</h3>
+          <ul class="plain">
+            <li>[Association, bénévolat, projet personnel, sport]</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="block">
+      <h2>Contact</h2>
+      <div class="body">
+        <p>Pour un stage, un emploi, une thèse ou une collaboration, écris-moi : je réponds sous [délai].</p>
+        <ul class="plain contact">
+          <li>Email : <a id="mail" href="mailto:ton.email@exemple.com">ton.email@exemple.com</a> <button id="copy" class="ghost" type="button">Copier</button> <span id="copied" role="status"></span></li>
+          <li>Téléphone : [+212 ...] (facultatif)</li>
+          <li>LinkedIn : <a href="https://www.linkedin.com/in/ton-profil">linkedin.com/in/ton-profil</a></li>
+          <li>GitHub : <a href="https://github.com/reinelaetitia">github.com/reinelaetitia</a></li>
+          <li>CV : <a href="cv.pdf">Télécharger le PDF</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Reine [Nom]. Dernière mise à jour : [mois AAAA].</p>
+    </div>
+  </footer>
+
 </body>
 </html>
