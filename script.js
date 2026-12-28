@@ -2,6 +2,13 @@
   "use strict";
 
   var root = document.documentElement;
+  var colors = { bond: "#9db3bf", atom: "#d98b1f" };
+
+  function readColors() {
+    var cs = getComputedStyle(root);
+    colors.bond = cs.getPropertyValue("--bond").trim() || colors.bond;
+    colors.atom = cs.getPropertyValue("--atom").trim() || colors.atom;
+  }
 
   /* ---------- Thème clair / sombre ---------- */
   var themeBtn = document.getElementById("theme");
@@ -13,11 +20,31 @@
     root.dataset.theme = next;
     try { localStorage.setItem("theme", next); } catch (e) {}
     syncThemeLabel();
+    readColors();
   });
   syncThemeLabel();
+  readColors();
+
+  /* ---------- Menu mobile ---------- */
+  var nav = document.getElementById("nav");
+  var menuBtn = document.getElementById("menu");
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.textContent = open ? "Fermer" : "Menu";
+  }
+  menuBtn.addEventListener("click", function () {
+    setMenu(!nav.classList.contains("open"));
+  });
+  nav.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") setMenu(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") setMenu(false);
+  });
 
   /* ---------- Menu : rubrique active pendant le défilement ---------- */
-  var links = document.querySelectorAll(".top nav a");
+  var links = nav.querySelectorAll("a");
   var map = {};
   links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
 
@@ -26,8 +53,12 @@
       entries.forEach(function (en) {
         if (en.isIntersecting && map[en.target.id]) {
           links.forEach(function (a) { a.removeAttribute("aria-current"); });
-          map[en.target.id].setAttribute("aria-current", "true");
-          map[en.target.id].scrollIntoView({ block: "nearest", inline: "center" });
+          var a = map[en.target.id];
+          a.setAttribute("aria-current", "true");
+          // Fait défiler seulement la barre du menu, jamais la page
+          if (nav.scrollWidth > nav.clientWidth) {
+            nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.clientWidth / 2, behavior: "smooth" });
+          }
         }
       });
     }, { rootMargin: "-40% 0px -55% 0px" });
@@ -52,35 +83,38 @@
   var copyBtn = document.getElementById("copy");
   var copied = document.getElementById("copied");
   var mail = document.getElementById("mail");
-  copyBtn.addEventListener("click", function () {
-    var text = mail.textContent.trim();
-    function done() {
-      copied.textContent = "Adresse copiée";
-      setTimeout(function () { copied.textContent = ""; }, 2000);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, function () { copied.textContent = "Copie impossible"; });
-    } else {
-      copied.textContent = "Copie impossible";
-    }
-  });
+  if (copyBtn && mail) {
+    copyBtn.addEventListener("click", function () {
+      var text = mail.textContent.trim();
+      function done() {
+        copied.textContent = "Adresse copiée";
+        setTimeout(function () { copied.textContent = ""; }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { copied.textContent = "Copie impossible"; });
+      } else {
+        copied.textContent = "Copie impossible";
+      }
+    });
+  }
 
   /* ---------- Année du pied de page ---------- */
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 
-  /* ---------- Réseau cristallin animé ---------- */
+  /* ---------- Réseau cristallin animé (allégé) ---------- */
   var canvas = document.getElementById("lattice");
   if (!canvas) return;
   var ctx = canvas.getContext("2d");
-  var S = 34;
+  var S = 38;
   var w = 0, h = 0, cols = 0, rows = 0;
   var mx = -999, my = -999;
   var visible = true;
+  var last = 0;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function resize() {
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = canvas.clientWidth; h = canvas.clientHeight;
     canvas.width = w * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -89,9 +123,6 @@
   }
 
   function frame(t) {
-    var cs = getComputedStyle(root);
-    var bond = cs.getPropertyValue("--bond").trim();
-    var atom = cs.getPropertyValue("--atom").trim();
     var time = reduce ? 0 : t / 1000;
     var pos = [];
 
@@ -111,7 +142,7 @@
     }
 
     ctx.clearRect(0, 0, w, h);
-    ctx.strokeStyle = bond; ctx.lineWidth = 1.2;
+    ctx.strokeStyle = colors.bond; ctx.lineWidth = 1.2;
     ctx.beginPath();
     for (var jj = 0; jj < rows; jj++) {
       for (var ii = 0; ii < cols; ii++) {
@@ -122,18 +153,23 @@
     }
     ctx.stroke();
 
-    ctx.fillStyle = atom;
+    ctx.fillStyle = colors.atom;
     for (var n = 0; n < pos.length; n++) {
       ctx.beginPath(); ctx.arc(pos[n][0], pos[n][1], 3.2, 0, 6.2832); ctx.fill();
     }
   }
 
   function loop(t) {
-    if (visible && !document.hidden) frame(t);
+    // 30 images par seconde au maximum, et rien quand la zone n'est pas visible
+    if (visible && !document.hidden && t - last > 33) {
+      last = t;
+      frame(t);
+    }
     if (!reduce) requestAnimationFrame(loop);
   }
 
   canvas.addEventListener("pointermove", function (e) {
+    if (e.pointerType === "touch") return;
     var r = canvas.getBoundingClientRect();
     mx = e.clientX - r.left; my = e.clientY - r.top;
     if (reduce) frame(0);
